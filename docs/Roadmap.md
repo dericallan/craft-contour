@@ -1,1 +1,23 @@
-# Roadmap
+# Development Roadmap
+
+Matches `craft-contour/CLAUDE.md` § Development Order. One phase at a time — do not start a phase before its dependencies are done (see [AI Handbook §5.3](AI_DEVELOPMENT_HANDBOOK.md#53-phase-order)).
+
+| Phase | Scope | Primary SRS modules | Branch |
+|---|---|---|---|
+| 1 | Foundation — repo structure, CI, environments | [§7](SRS.md#7-system-architecture) | `development` |
+| 2 | Authentication | [§3.1](SRS.md#31-authentication--authorization) | `feature/authentication` |
+| 3 | Database — core schema (users, products, categories, orders) | [Database.md](Database.md) | `development` |
+| 4 | Admin dashboard shell + RBAC-gated navigation | [§3.11](SRS.md#311-admin-dashboard) | `feature/admin` |
+| 5 | Products & Categories | [§3.2](SRS.md#32-product-catalog--categories) | `feature/products` |
+| 6 | Orders & Cart | [§3.3–3.4](SRS.md#33-cart--wishlist) | `feature/orders` |
+| 7 | Payments | [§3.4](SRS.md#34-checkout-orders--payments) | `feature/payment` |
+| 8 | Notifications | [§3.10](SRS.md#310-notifications) | `development` |
+| 9 | Appointments (makeup services) | [§3.5](SRS.md#35-makeup-services--appointments) | new `feature/appointments` |
+| 10 | Reviews | [§3.8](SRS.md#38-reviews) | `development` |
+| 11 | Analytics & Reports | [§3.12](SRS.md#312-analytics--reporting) | `development` |
+| 12 | Mobile apps (Android/iOS) | all customer-facing modules | `feature/mobile` |
+| 13 | AI-ready hooks (no implementation — architecture only) | [SRS §10.4](SRS.md#104-future-considerations) | — |
+
+Launch gate: Phases 1–8 must be complete and meeting [Definition of Done](AI_DEVELOPMENT_HANDBOOK.md#52-definition-of-done) before Phase 9+ work begins in earnest, per `CLAUDE.md`'s "implement one feature at a time" and "never over-engineer" principles — appointments, reviews, analytics, and mobile parity extend the platform, they don't block a first commerce-only launch.
+
+Open blocker: payment gateway and email provider selection needed before Phase 7 ([SRS §10.4](SRS.md#104-future-considerations)).
