@@ -18,6 +18,26 @@ Conventions: every table has `id UUID PK`, `created_at`, `updated_at` (timestamp
 | is_active | boolean | default true, false = locked (FR-AUTH-008) |
 | created_at / updated_at | timestamptz | |
 
+## refresh_tokens
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| user_id | uuid FK → users | indexed |
+| token_hash | text UNIQUE NOT NULL | SHA-256 hash of the opaque refresh token, raw value never stored (FR-AUTH-002) |
+| expires_at | timestamptz NOT NULL | |
+| revoked_at | timestamptz | nullable, set on logout or rotation (FR-AUTH-007) |
+| created_at | timestamptz | |
+
+## password_reset_tokens
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| user_id | uuid FK → users | indexed |
+| token_hash | text UNIQUE NOT NULL | SHA-256 hash of the opaque reset token (FR-AUTH-003) |
+| expires_at | timestamptz NOT NULL | |
+| used_at | timestamptz | nullable, set once consumed (single-use) |
+| created_at | timestamptz | |
+
 ## addresses
 | Column | Type | Notes |
 |---|---|---|
@@ -214,7 +234,7 @@ Constraint: exclusion constraint (or unique index) preventing overlapping `[slot
 ---
 
 ## Indexing Summary (NFR-SCALE-002)
-All FK columns indexed by default. Additional indexes: `products(status, category_id)`, `orders(user_id, status)`, `appointments(service_id, slot_start)`, `analytics_events(created_at)`, `users(email)`.
+All FK columns indexed by default. Additional indexes: `products(status, category_id)`, `orders(user_id, status)`, `appointments(service_id, slot_start)`, `analytics_events(created_at)`, `users(email)`, `refresh_tokens(token_hash)`, `password_reset_tokens(token_hash)`.
 
 ## Migration Policy
 Every schema change ships as an Alembic migration in `database/migrations/`, reversible (`downgrade()` implemented), reviewed before merge to `development`. No migration touches production data directly — data backfills are separate, reviewed scripts.
