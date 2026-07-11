@@ -5,6 +5,11 @@
 node_modules/
 .pnp/
 .pnp.js
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
 
 # Environment
 .env
