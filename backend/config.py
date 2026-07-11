@@ -6,7 +6,7 @@ class Settings(BaseSettings):
 
     environment: str = "development"
     database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/craft_contour"
-    cors_origins: str = "http://localhost:3000"
+    cors_origins: str = "http://localhost:3000,http://localhost:5173"
 
     jwt_secret_key: str = "dev-only-insecure-secret-override-in-every-real-environment"
     jwt_algorithm: str = "HS256"

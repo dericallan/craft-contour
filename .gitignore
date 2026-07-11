@@ -23,6 +23,7 @@ out/
 # Build outputs
 dist/
 build/
+*.tsbuildinfo
 
 # Mobile
 mobile/android/build/
