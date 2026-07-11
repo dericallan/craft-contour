@@ -5,7 +5,7 @@
 |---|---|
 | **Version** | 1.0.0 |
 | **Status** | Draft — foundation phase |
-| **Owner** | Eric Daniel |
+| **Owner** | Eric Allan |
 | **Applies to** | Website, Android App, iOS App, Admin Dashboard, Backend API |
 
 This SRS supersedes the starter doc set (`Craft_Contour_Docs_Starter.zip`). That zip is retained as historical input only; this document is the authoritative specification. Detailed reference material that would bloat this document lives in companion files and is linked from each section.
