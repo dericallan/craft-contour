@@ -6,6 +6,7 @@ from models.coupon import Coupon
 from models.order import Order
 from models.order_item import OrderItem
 from models.password_reset_token import PasswordResetToken
+from models.payment import Payment
 from models.product import Product
 from models.product_image import ProductImage
 from models.product_variant import ProductVariant
@@ -23,6 +24,7 @@ __all__ = [
     "Order",
     "OrderItem",
     "PasswordResetToken",
+    "Payment",
     "Product",
     "ProductImage",
     "ProductVariant",

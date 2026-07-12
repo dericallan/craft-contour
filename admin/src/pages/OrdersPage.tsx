@@ -16,6 +16,7 @@ const STATUS_OPTIONS: OrderStatus[] = [
 ];
 
 const PAGE_SIZE = 20;
+const REFUNDABLE_STATUSES: OrderStatus[] = ["paid", "processing", "shipped"];
 
 export function OrdersPage() {
   const { authFetch } = useAuth();
@@ -66,6 +67,16 @@ export function OrdersPage() {
       await loadOrders();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Failed to update order.");
+    }
+  }
+
+  async function refundOrder(orderId: string) {
+    setError(null);
+    try {
+      await authFetch(`/orders/${orderId}/refund`, { method: "POST" });
+      await loadOrders();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Failed to refund order.");
     }
   }
 
@@ -158,9 +169,16 @@ export function OrdersPage() {
                         </button>
                       </>
                     ) : (
-                      <button onClick={() => startEdit(order)} className="text-matte-gold">
-                        Edit
-                      </button>
+                      <>
+                        <button onClick={() => startEdit(order)} className="mr-3 text-matte-gold">
+                          Edit
+                        </button>
+                        {REFUNDABLE_STATUSES.includes(order.status) && (
+                          <button onClick={() => refundOrder(order.id)} className="text-dusty-rose">
+                            Refund
+                          </button>
+                        )}
+                      </>
                     )}
                   </td>
                 </tr>

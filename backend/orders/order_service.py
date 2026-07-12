@@ -12,7 +12,7 @@ from models.order import Order, OrderStatus
 from models.order_item import OrderItem
 from models.product import Product, ProductStatus
 from models.product_variant import ProductVariant
-from orders import coupon_service
+from orders import coupon_service, payment_service
 from orders.address_helper import resolve_shipping_address
 from orders.order_schemas import AddressOut, CheckoutRequest, OrderItemOut, OrderOut
 
@@ -49,7 +49,9 @@ async def to_order_out(db: AsyncSession, order: Order) -> OrderOut:
     )
 
 
-async def checkout(db: AsyncSession, user_id: uuid.UUID, payload: CheckoutRequest) -> Order:
+async def checkout(
+    db: AsyncSession, user_id: uuid.UUID, payload: CheckoutRequest
+) -> tuple[Order, str | None]:
     cart_stmt = select(Cart).where(Cart.user_id == user_id).options(selectinload(Cart.items))
     cart = await db.scalar(cart_stmt)
     if cart is None or not cart.items:
@@ -114,9 +116,14 @@ async def checkout(db: AsyncSession, user_id: uuid.UUID, payload: CheckoutReques
     for cart_item in list(cart.items):
         cart.items.remove(cart_item)
 
+    # Flush (not commit) so order.id is assigned before the gateway order/Payment
+    # row is created, without ending the transaction early.
+    await db.flush()
+    razorpay_order_id = await payment_service.create_gateway_order(db, order)
+
     await db.commit()
     await db.refresh(order, attribute_names=["items"])
-    return order
+    return order, razorpay_order_id
 
 
 async def list_orders(

@@ -59,6 +59,11 @@ class OrderOut(BaseModel):
     updated_at: datetime
 
 
+class CheckoutResponse(OrderOut):
+    razorpay_order_id: str | None = None
+    razorpay_key_id: str | None = None
+
+
 class PaginatedOrders(BaseModel):
     items: list[OrderOut]
     page: int

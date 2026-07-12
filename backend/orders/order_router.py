@@ -5,26 +5,38 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from authentication.dependencies import get_current_user, require_role
+from config import settings
 from database.session import get_db
 from errors import AppError
 from models.order import OrderStatus
 from models.user import User, UserRole
 from orders import order_service
-from orders.order_schemas import AdminOrderStatusUpdate, CheckoutRequest, OrderOut, PaginatedOrders
+from orders.order_schemas import (
+    AdminOrderStatusUpdate,
+    CheckoutRequest,
+    CheckoutResponse,
+    OrderOut,
+    PaginatedOrders,
+)
 
 router = APIRouter(tags=["orders"])
 
 _require_admin = require_role(UserRole.ADMIN, UserRole.SUPER_ADMIN)
 
 
-@router.post("/orders/checkout", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
+@router.post("/orders/checkout", response_model=CheckoutResponse, status_code=status.HTTP_201_CREATED)
 async def checkout(
     body: CheckoutRequest,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
-) -> OrderOut:
-    order = await order_service.checkout(db, current_user.id, body)
-    return await order_service.to_order_out(db, order)
+) -> CheckoutResponse:
+    order, razorpay_order_id = await order_service.checkout(db, current_user.id, body)
+    order_out = await order_service.to_order_out(db, order)
+    return CheckoutResponse(
+        **order_out.model_dump(),
+        razorpay_order_id=razorpay_order_id,
+        razorpay_key_id=settings.razorpay_key_id or None,
+    )
 
 
 @router.get("/orders", response_model=PaginatedOrders)

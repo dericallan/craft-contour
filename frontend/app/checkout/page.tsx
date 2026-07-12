@@ -7,6 +7,26 @@ import { ApiError } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { clearCartSessionId } from "@/lib/cart-session";
 
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  }
+}
+
+function loadRazorpayScript(): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (window.Razorpay) {
+      resolve(true);
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
 const initialAddress = {
   label: "",
   line1: "",
@@ -36,7 +56,12 @@ export default function CheckoutPage() {
     setError(null);
     setIsSubmitting(true);
     try {
-      const order = await authFetch<{ id: string }>("/orders/checkout", {
+      const order = await authFetch<{
+        id: string;
+        total: number;
+        razorpay_order_id: string | null;
+        razorpay_key_id: string | null;
+      }>("/orders/checkout", {
         method: "POST",
         body: JSON.stringify({
           shipping_address: {
@@ -48,6 +73,29 @@ export default function CheckoutPage() {
         }),
       });
       clearCartSessionId();
+
+      // No gateway configured yet (dev default, no Razorpay keys) -- skip the
+      // payment widget and go straight to the order, same graceful-degradation
+      // pattern as the SMTP log-fallback.
+      if (order.razorpay_order_id && order.razorpay_key_id) {
+        const loaded = await loadRazorpayScript();
+        if (loaded && window.Razorpay) {
+          const razorpay = new window.Razorpay({
+            key: order.razorpay_key_id,
+            amount: Math.round(order.total * 100),
+            currency: "INR",
+            order_id: order.razorpay_order_id,
+            name: "Craft & Contour",
+            // The webhook is the source of truth for payment confirmation --
+            // this handler is purely informational navigation.
+            handler: () => router.push(`/orders/${order.id}`),
+            modal: { ondismiss: () => router.push(`/orders/${order.id}`) },
+          });
+          razorpay.open();
+          return;
+        }
+      }
+
       router.push(`/orders/${order.id}`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Unable to place your order.");
