@@ -12,6 +12,8 @@ from models.order import Order, OrderStatus
 from models.order_item import OrderItem
 from models.product import Product, ProductStatus
 from models.product_variant import ProductVariant
+from models.user import User
+from notifications.order_emails import send_order_confirmation_email, send_shipping_update_email
 from orders import coupon_service, payment_service
 from orders.address_helper import resolve_shipping_address
 from orders.order_schemas import AddressOut, CheckoutRequest, OrderItemOut, OrderOut
@@ -123,6 +125,11 @@ async def checkout(
 
     await db.commit()
     await db.refresh(order, attribute_names=["items"])
+
+    customer = await db.get(User, user_id)
+    if customer is not None:
+        send_order_confirmation_email(order, customer.email)
+
     return order, razorpay_order_id
 
 
@@ -198,4 +205,11 @@ async def update_order_status(
     if tracking_number is not None:
         order.tracking_number = tracking_number
     await db.commit()
-    return await get_order(db, order.id)
+    order = await get_order(db, order.id)
+
+    if new_status == OrderStatus.SHIPPED:
+        customer = await db.get(User, order.user_id)
+        if customer is not None:
+            send_shipping_update_email(order, customer.email)
+
+    return order
