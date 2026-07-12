@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
+import { formatCurrency } from "@/lib/format";
 import type { Category, PaginatedProducts } from "@/lib/types";
 
 interface ProductsPageProps {
@@ -115,7 +116,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 />
               )}
               <h2 className="font-display text-lg text-charcoal">{product.name}</h2>
-              <p className="text-charcoal/80">${product.price.toFixed(2)}</p>
+              <p className="text-charcoal/80">{formatCurrency(product.price)}</p>
               {product.stock_quantity === 0 && (
                 <span className="mt-1 inline-block rounded bg-dusty-rose/20 px-2 py-0.5 text-xs text-charcoal">
                   Out of stock

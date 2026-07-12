@@ -65,3 +65,68 @@ export interface PaginatedProducts {
   page_size: number;
   total: number;
 }
+
+export interface Address {
+  id: string;
+  label: string | null;
+  line1: string;
+  line2: string | null;
+  city: string;
+  region: string;
+  postal_code: string;
+  country: string;
+}
+
+export type OrderStatus =
+  | "pending"
+  | "paid"
+  | "processing"
+  | "shipped"
+  | "delivered"
+  | "cancelled"
+  | "refunded";
+
+export interface OrderItem {
+  id: string;
+  product_id: string;
+  variant_id: string | null;
+  product_name: string;
+  quantity: number;
+  unit_price: number;
+}
+
+export interface Order {
+  id: string;
+  user_id: string;
+  status: OrderStatus;
+  subtotal: number;
+  discount_total: number;
+  shipping_total: number;
+  total: number;
+  tracking_number: string | null;
+  shipping_address: Address;
+  items: OrderItem[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PaginatedOrders {
+  items: Order[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
+export type DiscountType = "fixed" | "percentage";
+
+export interface Coupon {
+  id: string;
+  code: string;
+  discount_type: DiscountType;
+  discount_value: number;
+  min_order_value: number | null;
+  usage_limit: number | null;
+  times_used: number;
+  expires_at: string | null;
+  is_active: boolean;
+}

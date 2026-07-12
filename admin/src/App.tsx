@@ -5,6 +5,7 @@ import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { AppShell } from "./layout/AppShell";
 import { AppointmentsPage } from "./pages/AppointmentsPage";
 import { CategoriesPage } from "./pages/CategoriesPage";
+import { CouponsPage } from "./pages/CouponsPage";
 import { CustomersPage } from "./pages/CustomersPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
@@ -30,6 +31,7 @@ export function App() {
           <Route path="products" element={<ProductsPage />} />
           <Route path="categories" element={<CategoriesPage />} />
           <Route path="orders" element={<OrdersPage />} />
+          <Route path="coupons" element={<CouponsPage />} />
           <Route path="appointments" element={<AppointmentsPage />} />
           <Route path="customers" element={<CustomersPage />} />
           <Route path="reports" element={<ReportsPage />} />

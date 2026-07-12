@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
 
 import { apiFetch } from "@/lib/api-client";
+import { formatCurrency } from "@/lib/format";
 import type { Product } from "@/lib/types";
+
+import { AddToCartButton } from "./AddToCartButton";
+import { WishlistToggle } from "./WishlistToggle";
 
 interface ProductDetailPageProps {
   params: { id: string };
@@ -40,7 +44,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         </div>
         <div>
           <h1 className="font-display text-3xl text-charcoal">{product.name}</h1>
-          <p className="mt-2 text-2xl text-charcoal">${product.price.toFixed(2)}</p>
+          <p className="mt-2 text-2xl text-charcoal">{formatCurrency(product.price)}</p>
           {product.stock_quantity === 0 ? (
             <span className="mt-2 inline-block rounded bg-dusty-rose/20 px-3 py-1 text-sm text-charcoal">
               Out of stock
@@ -51,6 +55,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </span>
           )}
           {product.description && <p className="mt-4 text-charcoal/80">{product.description}</p>}
+
+          <AddToCartButton productId={product.id} disabled={product.stock_quantity === 0} />
+          <WishlistToggle productId={product.id} />
 
           {product.variants.length > 0 && (
             <div className="mt-6">

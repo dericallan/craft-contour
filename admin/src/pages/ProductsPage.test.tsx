@@ -78,7 +78,7 @@ describe("ProductsPage", () => {
     await user.type(screen.getByLabelText(/^name$/i), "Amigurumi Bear");
     await user.selectOptions(screen.getByLabelText(/category/i), "cat-1");
     await user.type(screen.getByLabelText(/^sku$/i), "BEAR-001");
-    await user.type(screen.getByLabelText(/^price$/i), "35");
+    await user.type(screen.getByLabelText(/^price/i), "35");
     await user.click(screen.getByRole("button", { name: /add product/i }));
 
     const postCall = calls.find((call) => call.init?.method === "POST");

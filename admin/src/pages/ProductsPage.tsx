@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { useAuth } from "../auth/AuthContext";
 import { ApiError } from "../lib/api-client";
+import { formatCurrency } from "../lib/format";
 import type {
   Category,
   PaginatedProducts,
@@ -222,7 +223,7 @@ export function ProductsPage() {
             />
           </label>
           <label className="text-sm text-charcoal">
-            Price
+            Price (₹)
             <input
               required
               type="number"
@@ -308,7 +309,7 @@ export function ProductsPage() {
               <input
                 type="number"
                 step="0.01"
-                placeholder="Price +/-"
+                placeholder="₹ +/-"
                 value={variant.price_delta}
                 onChange={(e) => updateVariant(index, "price_delta", e.target.value)}
                 className="w-24 rounded border border-warm-beige px-2 py-1 text-sm"
@@ -400,7 +401,7 @@ export function ProductsPage() {
                 <tr key={product.id} className="border-b border-warm-beige/50">
                   <td className="py-2">{product.name}</td>
                   <td className="py-2 text-charcoal/70">{product.sku}</td>
-                  <td className="py-2">${product.price.toFixed(2)}</td>
+                  <td className="py-2">{formatCurrency(product.price)}</td>
                   <td className="py-2">{product.stock_quantity}</td>
                   <td className="py-2 capitalize">{product.status}</td>
                   <td className="py-2 text-right">
