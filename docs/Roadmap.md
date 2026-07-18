@@ -15,7 +15,7 @@ Matches `craft-contour/CLAUDE.md` § Development Order. One phase at a time — 
 | 9 | Appointments (makeup services) — P0 done (FR-APPT-001–004, 006); FR-APPT-005 (notifications) and FR-APPT-007 (block-out) deferred | [§3.5](SRS.md#35-makeup-services--appointments) | `feature/appointments` |
 | 10 | Reviews — product reviews done (FR-REV-001/002, admin moderation FR-REV-003); service reviews have schema support but no endpoint yet (no service detail page to host them) | [§3.8](SRS.md#38-reviews) | `feature/reviews` |
 | 11 | Analytics & Reports | [§3.12](SRS.md#312-analytics--reporting) | `development` |
-| 12 | Mobile apps (Android/iOS) | all customer-facing modules | `feature/mobile` |
+| 12 | Mobile apps (Android/iOS) — P0 slice done: auth, product browsing/search, cart (guest + merge-on-login), checkout, order history/detail/cancel. Wishlist, appointments, reviews, and native Razorpay payment are deferred to a later pass. Dart app code only — `mobile/android` and `mobile/ios` native scaffolding must be generated locally with `flutter create .` (Flutter SDK isn't available in the dev environment this was built in, so none of it has been run or built) | all customer-facing modules | `feature/mobile` |
 | 13 | AI-ready hooks (no implementation — architecture only) | [SRS §10.4](SRS.md#104-future-considerations) | — |
 
 Launch gate: Phases 1–8 must be complete and meeting [Definition of Done](AI_DEVELOPMENT_HANDBOOK.md#52-definition-of-done) before Phase 9+ work begins in earnest, per `CLAUDE.md`'s "implement one feature at a time" and "never over-engineer" principles — appointments, reviews, analytics, and mobile parity extend the platform, they don't block a first commerce-only launch.
