@@ -1,4 +1,5 @@
 from models.address import Address
+from models.appointment import Appointment
 from models.cart import Cart
 from models.cart_item import CartItem
 from models.category import Category
@@ -11,12 +12,14 @@ from models.product import Product
 from models.product_image import ProductImage
 from models.product_variant import ProductVariant
 from models.refresh_token import RefreshToken
+from models.service import Service
 from models.user import User
 from models.wishlist import Wishlist
 from models.wishlist_item import WishlistItem
 
 __all__ = [
     "Address",
+    "Appointment",
     "Cart",
     "CartItem",
     "Category",
@@ -29,6 +32,7 @@ __all__ = [
     "ProductImage",
     "ProductVariant",
     "RefreshToken",
+    "Service",
     "User",
     "Wishlist",
     "WishlistItem",

@@ -86,13 +86,16 @@ Referenced by [SRS §4.2](SRS.md#42-api-interfaces) and [§10.1](SRS.md#101-appe
 ## /appointments
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/services` | Public | List bookable services |
-| GET | `/services/{id}/slots?date=` | Public | Available time slots |
+| GET | `/services` | Public | List active bookable services |
+| GET | `/services/{id}/slots?date=` | Public | Available time slots for a service on a given date |
+| GET | `/admin/services` | Admin | List all services, including inactive (FR-APPT-001) |
+| POST | `/admin/services` | Admin | Create a service (FR-APPT-001) |
+| PATCH | `/admin/services/{id}` | Admin | Update a service (FR-APPT-001) |
 | POST | `/appointments` | Customer | Book. Body: `service_id, slot_start`. 409 if slot taken (BR-002) |
 | GET | `/appointments` | Customer | My appointments |
 | POST | `/appointments/{id}/cancel` | Customer | Cancel own appointment |
-| GET | `/admin/appointments` | Admin | Full calendar view, filterable by date range |
-| POST | `/admin/appointments/block` | Admin | Block out unavailable time (FR-APPT-007) |
+| GET | `/admin/appointments?date_from=&date_to=` | Admin | Full calendar view, filterable by date range |
+| POST | `/admin/appointments/block` | Admin | Block out unavailable time (FR-APPT-007, not yet implemented) |
 
 ## /reviews
 | Method | Path | Auth | Description |

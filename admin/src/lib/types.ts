@@ -130,3 +130,25 @@ export interface Coupon {
   expires_at: string | null;
   is_active: boolean;
 }
+
+export interface Service {
+  id: string;
+  name: string;
+  description: string | null;
+  duration_minutes: number;
+  price: number;
+  is_active: boolean;
+}
+
+export type AppointmentStatus = "booked" | "cancelled" | "completed";
+
+export interface Appointment {
+  id: string;
+  user_id: string;
+  service_id: string;
+  service_name: string;
+  slot_start: string;
+  slot_end: string;
+  status: AppointmentStatus;
+  created_at: string;
+}

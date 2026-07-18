@@ -140,3 +140,31 @@ export interface PaginatedProducts {
   page_size: number;
   total: number;
 }
+
+export interface Service {
+  id: string;
+  name: string;
+  description: string | null;
+  duration_minutes: number;
+  price: number;
+  is_active: boolean;
+}
+
+export interface AvailableSlots {
+  date: string;
+  duration_minutes: number;
+  slots: string[];
+}
+
+export type AppointmentStatus = "booked" | "cancelled" | "completed";
+
+export interface Appointment {
+  id: string;
+  user_id: string;
+  service_id: string;
+  service_name: string;
+  slot_start: string;
+  slot_end: string;
+  status: AppointmentStatus;
+  created_at: string;
+}
