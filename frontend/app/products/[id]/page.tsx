@@ -5,6 +5,7 @@ import { formatCurrency } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
 import { AddToCartButton } from "./AddToCartButton";
+import { ReviewsSection } from "./ReviewsSection";
 import { WishlistToggle } from "./WishlistToggle";
 
 interface ProductDetailPageProps {
@@ -74,6 +75,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           )}
         </div>
       </div>
+
+      <ReviewsSection productId={product.id} averageRating={product.average_rating} />
     </main>
   );
 }

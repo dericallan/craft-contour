@@ -141,6 +141,15 @@ export interface PaginatedProducts {
   total: number;
 }
 
+export interface Review {
+  id: string;
+  user_id: string;
+  product_id: string | null;
+  rating: number;
+  text: string | null;
+  created_at: string;
+}
+
 export interface Service {
   id: string;
   name: string;

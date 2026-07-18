@@ -154,6 +154,7 @@ Referenced by [SRS §4.2](SRS.md#42-api-interfaces) and [§10.1](SRS.md#101-appe
 | `OUT_OF_STOCK` | 409 | BR-001 |
 | `SLOT_UNAVAILABLE` | 409 | BR-002 |
 | `REVIEW_NOT_ELIGIBLE` | 403 | BR-003 |
+| `REVIEW_ALREADY_EXISTS` | 409 | One review per customer per product |
 | `COUPON_INVALID` | 409 | BR-004 |
 | `CANCELLATION_NOT_ALLOWED` | 409 | BR-005 — order already shipped |
 | `PAYMENT_FAILED` | 402/409 | Gateway declined |
