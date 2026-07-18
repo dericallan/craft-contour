@@ -12,7 +12,7 @@ Matches `craft-contour/CLAUDE.md` § Development Order. One phase at a time — 
 | 6 | Orders & Cart | [§3.3–3.4](SRS.md#33-cart--wishlist) | `feature/orders` |
 | 7 | Payments | [§3.4](SRS.md#34-checkout-orders--payments) | `feature/payment` |
 | 8 | Notifications | [§3.10](SRS.md#310-notifications) | `development` |
-| 9 | Appointments (makeup services) | [§3.5](SRS.md#35-makeup-services--appointments) | new `feature/appointments` |
+| 9 | Appointments (makeup services) — P0 done (FR-APPT-001–004, 006); FR-APPT-005 (notifications) and FR-APPT-007 (block-out) deferred | [§3.5](SRS.md#35-makeup-services--appointments) | `feature/appointments` |
 | 10 | Reviews | [§3.8](SRS.md#38-reviews) | `development` |
 | 11 | Analytics & Reports | [§3.12](SRS.md#312-analytics--reporting) | `development` |
 | 12 | Mobile apps (Android/iOS) | all customer-facing modules | `feature/mobile` |

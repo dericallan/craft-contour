@@ -24,6 +24,9 @@ export function HeaderNav() {
           <Link href="/products" className="hover:text-matte-gold">
             Shop
           </Link>
+          <Link href="/appointments" className="hover:text-matte-gold">
+            Appointments
+          </Link>
           {!isLoading && user ? (
             <>
               <Link href="/wishlist" className="hover:text-matte-gold">
