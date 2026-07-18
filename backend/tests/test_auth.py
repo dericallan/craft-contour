@@ -107,6 +107,50 @@ async def test_full_auth_flow(monkeypatch) -> None:
         assert reuse_resp.json()["error"]["code"] == "INVALID_TOKEN"
 
 
+async def test_change_password_flow() -> None:
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        await client.post(
+            "/api/v1/auth/register",
+            json={"email": "mark@example.com", "password": "correct-horse", "full_name": "Mark Doe"},
+        )
+        login_resp = await client.post(
+            "/api/v1/auth/login", json={"email": "mark@example.com", "password": "correct-horse"}
+        )
+        tokens = login_resp.json()
+        access_token, refresh_token = tokens["access_token"], tokens["refresh_token"]
+        headers = {"Authorization": f"Bearer {access_token}"}
+
+        wrong_current = await client.post(
+            "/api/v1/auth/change-password",
+            json={"current_password": "not-the-password", "new_password": "new-correct-horse"},
+            headers=headers,
+        )
+        assert wrong_current.status_code == 401
+        assert wrong_current.json()["error"]["code"] == "INVALID_CREDENTIALS"
+
+        change_resp = await client.post(
+            "/api/v1/auth/change-password",
+            json={"current_password": "correct-horse", "new_password": "new-correct-horse"},
+            headers=headers,
+        )
+        assert change_resp.status_code == 204
+
+        old_pw_login = await client.post(
+            "/api/v1/auth/login", json={"email": "mark@example.com", "password": "correct-horse"}
+        )
+        assert old_pw_login.status_code == 401
+
+        new_pw_login = await client.post(
+            "/api/v1/auth/login", json={"email": "mark@example.com", "password": "new-correct-horse"}
+        )
+        assert new_pw_login.status_code == 200
+
+        # Changing the password revokes existing sessions everywhere, including the one used to change it.
+        stale_refresh = await client.post("/api/v1/auth/refresh", json={"refresh_token": refresh_token})
+        assert stale_refresh.status_code == 401
+
+
 async def test_require_role_blocks_other_roles() -> None:
     checker = require_role(UserRole.ADMIN, UserRole.SUPER_ADMIN)
     fake_customer = User(role=UserRole.CUSTOMER, email="x@example.com")
