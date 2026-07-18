@@ -13,9 +13,10 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const locationState = location.state as { from?: string; message?: string } | null;
+
   if (!isLoading && user) {
-    const redirectTo = (location.state as { from?: string } | null)?.from ?? "/";
-    return <Navigate to={redirectTo} replace />;
+    return <Navigate to={locationState?.from ?? "/"} replace />;
   }
 
   async function handleSubmit(event: FormEvent) {
@@ -39,6 +40,12 @@ export function LoginPage() {
         className="w-full max-w-sm rounded-lg border border-warm-beige bg-white p-8 shadow-sm"
       >
         <h1 className="mb-6 text-2xl font-semibold text-charcoal">Craft & Contour Admin</h1>
+
+        {locationState?.message && !error && (
+          <p className="mb-4 rounded bg-sage-green/20 px-3 py-2 text-sm text-charcoal">
+            {locationState.message}
+          </p>
+        )}
 
         {error && (
           <p role="alert" className="mb-4 rounded bg-dusty-rose/20 px-3 py-2 text-sm text-charcoal">

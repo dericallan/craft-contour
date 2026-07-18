@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../auth/AuthContext";
 
@@ -52,6 +52,9 @@ export function AppShell() {
         </nav>
         <div className="border-t border-warm-beige px-4 py-4 text-sm">
           <p className="mb-2 truncate text-charcoal/70">{user?.email}</p>
+          <Link to="/change-password" className="block text-charcoal hover:underline">
+            Change password
+          </Link>
           <button onClick={handleLogout} className="text-dusty-rose hover:underline">
             Log out
           </button>

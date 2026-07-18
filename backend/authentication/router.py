@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from authentication import service
 from authentication.dependencies import get_current_user
 from authentication.schemas import (
+    ChangePasswordRequest,
     LoginRequest,
     LogoutRequest,
     PasswordResetConfirmBody,
@@ -59,3 +60,12 @@ async def password_reset_confirm(body: PasswordResetConfirmBody, db: AsyncSessio
 @router.get("/me", response_model=UserOut)
 async def me(current_user: User = Depends(get_current_user)) -> User:
     return current_user
+
+
+@router.post("/change-password", status_code=status.HTTP_204_NO_CONTENT)
+async def change_password(
+    body: ChangePasswordRequest,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> None:
+    await service.change_password(db, current_user, body.current_password, body.new_password)

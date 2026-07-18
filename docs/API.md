@@ -38,6 +38,7 @@ Referenced by [SRS §4.2](SRS.md#42-api-interfaces) and [§10.1](SRS.md#101-appe
 | GET | `/auth/oauth/google` | Public | Google OAuth redirect (FR-AUTH-004) |
 | GET | `/auth/oauth/apple` | Public | Apple OAuth redirect (FR-AUTH-005) |
 | GET | `/auth/me` | Customer/Admin | Current user profile |
+| POST | `/auth/change-password` | Customer/Admin | Body: `current_password, new_password`. Revokes all existing refresh tokens (re-login required everywhere) |
 
 ## /products
 | Method | Path | Auth | Description |
