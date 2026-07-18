@@ -79,8 +79,7 @@ class ProductOut(BaseModel):
     status: ProductStatus
     images: list[ImageOut]
     variants: list[VariantOut]
-    # Reviews (Phase 10) don't exist yet -- always null for now, an honest
-    # "no data yet" rather than a fake value.
+    # Populated by the router from reviews.review_service; null when there are no (visible) reviews yet.
     average_rating: float | None = None
     created_at: datetime
     updated_at: datetime

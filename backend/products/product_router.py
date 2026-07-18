@@ -17,6 +17,7 @@ from products.product_schemas import (
     ProductUpdate,
     SortOption,
 )
+from reviews import review_service
 
 router = APIRouter(prefix="/products", tags=["products"])
 
@@ -52,15 +53,21 @@ async def list_products(
         status=status_filter,
         viewer_is_admin=viewer_is_admin,
     )
-    return PaginatedProducts(
-        items=[ProductOut.model_validate(item) for item in items], page=page, page_size=page_size, total=total
-    )
+    ratings = await review_service.get_average_ratings(db, [item.id for item in items])
+    out_items = []
+    for item in items:
+        out = ProductOut.model_validate(item)
+        out.average_rating = ratings.get(item.id)
+        out_items.append(out)
+    return PaginatedProducts(items=out_items, page=page, page_size=page_size, total=total)
 
 
 @router.get("/{product_id}", response_model=ProductOut)
 async def get_product(product_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> ProductOut:
     product = await product_service.get_product(db, product_id)
-    return ProductOut.model_validate(product)
+    out = ProductOut.model_validate(product)
+    out.average_rating = await review_service.get_average_rating(db, product_id)
+    return out
 
 
 @router.post("", response_model=ProductOut, status_code=status.HTTP_201_CREATED)

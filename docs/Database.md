@@ -176,13 +176,16 @@ Constraint: exclusion constraint (or unique index) preventing overlapping `[slot
 |---|---|---|
 | id | uuid PK | |
 | user_id | uuid FK → users | indexed |
-| product_id | uuid FK → products, nullable | one of product_id/service_id set |
+| product_id | uuid FK → products, nullable | exactly one of product_id/service_id set (check constraint) |
 | service_id | uuid FK → services, nullable | |
-| order_id | uuid FK → orders | proves purchase, enforces BR-003 |
+| order_id | uuid FK → orders, nullable | set for product reviews — proves purchase, enforces BR-003 |
+| appointment_id | uuid FK → appointments, nullable | set for service reviews — proves purchase, enforces BR-003 |
 | rating | integer NOT NULL | 1–5, check constraint |
 | text | text | |
 | is_hidden | boolean | default false, admin moderation |
 | created_at | timestamptz | |
+
+Phase 10 implements product reviews (order_id path) end-to-end. Service reviews (appointment_id path) have schema support but no exposed endpoint yet — deferred until a service detail page exists to host them.
 
 ## coupons
 | Column | Type | Notes |

@@ -12,6 +12,7 @@ from models.product import Product
 from models.product_image import ProductImage
 from models.product_variant import ProductVariant
 from models.refresh_token import RefreshToken
+from models.review import Review
 from models.service import Service
 from models.user import User
 from models.wishlist import Wishlist
@@ -32,6 +33,7 @@ __all__ = [
     "ProductImage",
     "ProductVariant",
     "RefreshToken",
+    "Review",
     "Service",
     "User",
     "Wishlist",
