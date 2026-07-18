@@ -16,6 +16,7 @@ function setup(authFetch: (path: string, init?: RequestInit) => Promise<unknown>
   mockedUseAuth.mockReturnValue({
     user: null,
     isLoading: false,
+    accessToken: null,
     login: vi.fn(),
     logout: vi.fn(),
     authFetch: authFetch as never,

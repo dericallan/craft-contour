@@ -16,7 +16,8 @@ async def clean_tables():
                 "TRUNCATE TABLE refresh_tokens, password_reset_tokens, users, "
                 "product_images, product_variants, products, categories, "
                 "addresses, carts, cart_items, orders, order_items, coupons, "
-                "wishlists, wishlist_items, payments, services, appointments, reviews CASCADE"
+                "wishlists, wishlist_items, payments, services, appointments, reviews, "
+                "analytics_events CASCADE"
             )
         )
         await session.commit()

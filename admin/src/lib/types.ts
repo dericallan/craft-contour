@@ -152,3 +152,44 @@ export interface Appointment {
   status: AppointmentStatus;
   created_at: string;
 }
+
+export interface DashboardMetrics {
+  orders_today: number;
+  revenue_today: number;
+  pending_appointments: number;
+  low_stock_count: number;
+}
+
+export interface TopProduct {
+  product_id: string;
+  product_name: string;
+  quantity_sold: number;
+  revenue: number;
+}
+
+export interface SalesReport {
+  date_from: string;
+  date_to: string;
+  order_count: number;
+  total_revenue: number;
+  top_products: TopProduct[];
+}
+
+export interface AppointmentVolumeByStatus {
+  status: string;
+  count: number;
+}
+
+export interface AppointmentVolumeByService {
+  service_id: string;
+  service_name: string;
+  count: number;
+}
+
+export interface AppointmentReport {
+  date_from: string;
+  date_to: string;
+  total: number;
+  by_status: AppointmentVolumeByStatus[];
+  by_service: AppointmentVolumeByService[];
+}

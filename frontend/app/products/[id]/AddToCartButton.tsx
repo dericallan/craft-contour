@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { ApiError, apiFetch } from "@/lib/api-client";
+import { trackEvent } from "@/lib/analytics";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { getCartSessionId } from "@/lib/cart-session";
 
@@ -33,6 +34,7 @@ export function AddToCartButton({ productId, disabled }: AddToCartButtonProps) {
         });
       }
       setStatus("added");
+      trackEvent("add_to_cart", { product_id: productId });
     } catch (err) {
       setStatus("error");
       setMessage(err instanceof ApiError ? err.message : "Failed to add to cart.");
