@@ -4,11 +4,12 @@ import { apiFetch } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/format";
 import type { PaginatedProducts, Service } from "@/lib/types";
 
-const ENQUIRY_EMAIL = "hello@craftandcontour.example";
+const FOCUS_RING =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matte-gold";
 
 async function getFeaturedProducts() {
   try {
-    const result = await apiFetch<PaginatedProducts>("/products?sort=newest&page_size=4&in_stock=true");
+    const result = await apiFetch<PaginatedProducts>("/products?sort=newest&page_size=6&in_stock=true");
     return result.items;
   } catch {
     return [];
@@ -29,28 +30,71 @@ export default async function HomePage() {
   return (
     <main>
       {/* Hero */}
-      <section className="bg-gradient-to-b from-warm-beige/40 to-ivory px-6 py-20 text-center">
-        <h1 className="font-display text-4xl text-charcoal md:text-5xl">Craft &amp; Contour</h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-charcoal/80">
-          Handcrafted Creations. Beautiful Transformations.
-        </p>
-        <p className="mx-auto mt-2 max-w-xl text-charcoal/70">
-          Artisan crochet, custom brooches, botanical bouquets, and bespoke candles — made by hand,
-          made personal. Plus makeup artistry for your most beautiful moments.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/products"
-            className="rounded bg-matte-gold px-6 py-3 text-white hover:bg-matte-gold/90"
-          >
-            Shop the Collection
-          </Link>
-          <Link
-            href="/appointments"
-            className="rounded border border-charcoal px-6 py-3 text-charcoal hover:bg-charcoal hover:text-white"
-          >
-            Book a Makeup Service
-          </Link>
+      <section className="relative overflow-hidden bg-gradient-to-b from-warm-beige/40 to-ivory px-6 py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-sage-green/20 blur-3xl" />
+          <div className="absolute -right-16 top-24 h-64 w-64 rounded-full bg-dusty-rose/25 blur-3xl" />
+        </div>
+        <div className="relative mx-auto max-w-2xl text-center">
+          <p className="font-body text-sm uppercase tracking-[0.2em] text-matte-gold">Craft &amp; Contour</p>
+          <h1 className="mt-3 font-display text-4xl text-charcoal md:text-5xl">
+            Handcrafted Pieces, Made Personal
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-charcoal/80">
+            From crochet accessories and custom brooches to botanical bouquets, bespoke candles, and
+            makeup artistry — every piece and every appointment is shaped around you.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/products"
+              className={`rounded bg-matte-gold px-6 py-3 text-white hover:bg-matte-gold/90 ${FOCUS_RING}`}
+            >
+              Explore the Collection
+            </Link>
+            <Link
+              href="/appointments"
+              className={`rounded border border-charcoal px-6 py-3 text-charcoal hover:bg-charcoal hover:text-white ${FOCUS_RING}`}
+            >
+              Book a Makeup Service
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Two core offerings */}
+      <section className="mx-auto max-w-5xl px-6 py-16">
+        <h2 className="text-center font-display text-2xl text-charcoal md:text-3xl">
+          Two Sides of Craft &amp; Contour
+        </h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          <div className="rounded-2xl bg-sage-green/10 p-8">
+            <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-sage-green" />
+            <h3 className="mt-4 font-display text-xl text-charcoal">The Handmade Collection</h3>
+            <p className="mt-3 text-charcoal/75">
+              Crochet accessories, custom brooches, artificial flower bouquets, and bespoke candles —
+              each piece shaped by hand, one at a time.
+            </p>
+            <Link
+              href="/products"
+              className={`mt-5 inline-block text-matte-gold hover:underline ${FOCUS_RING}`}
+            >
+              Explore the Collection →
+            </Link>
+          </div>
+          <div className="rounded-2xl bg-dusty-rose/10 p-8">
+            <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-dusty-rose" />
+            <h3 className="mt-4 font-display text-xl text-charcoal">Makeup Services</h3>
+            <p className="mt-3 text-charcoal/75">
+              Personalised makeup artistry for weddings, portraits, and everyday moments that deserve a
+              little extra glow.
+            </p>
+            <Link
+              href="/appointments"
+              className={`mt-5 inline-block text-matte-gold hover:underline ${FOCUS_RING}`}
+            >
+              Book a Service →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -59,26 +103,26 @@ export default async function HomePage() {
         <section className="mx-auto max-w-6xl px-6 py-16">
           <div className="mb-8 flex items-center justify-between">
             <h2 className="font-display text-2xl text-charcoal md:text-3xl">New &amp; Handmade</h2>
-            <Link href="/products" className="text-sm text-matte-gold hover:underline">
+            <Link href="/products" className={`text-sm text-matte-gold hover:underline ${FOCUS_RING}`}>
               View all products →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
             {products.map((product) => (
               <Link
                 key={product.id}
                 href={`/products/${product.id}`}
-                className="rounded border border-warm-beige p-4 hover:border-matte-gold"
+                className={`rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md ${FOCUS_RING}`}
               >
                 {product.images[0] ? (
                   // eslint-disable-next-line @next/next/no-img-element -- arbitrary external URLs, no image CDN configured yet
                   <img
                     src={product.images[0].url}
                     alt={product.name}
-                    className="mb-3 h-32 w-full rounded object-cover"
+                    className="mb-3 h-32 w-full rounded-lg object-cover"
                   />
                 ) : (
-                  <div className="mb-3 flex h-32 w-full items-center justify-center rounded bg-warm-beige text-sm text-charcoal/50">
+                  <div className="mb-3 flex h-32 w-full items-center justify-center rounded-lg bg-warm-beige text-sm text-charcoal/50">
                     No image yet
                   </div>
                 )}
@@ -98,24 +142,24 @@ export default async function HomePage() {
             <p className="mx-auto mt-3 max-w-xl text-charcoal/70">
               Bespoke makeup artistry for weddings, portraits, and every occasion in between.
             </p>
-            <ul className="mx-auto mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
+            <ul className="mx-auto mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
               {services.slice(0, 4).map((service) => (
-                <li
-                  key={service.id}
-                  className="rounded border border-warm-beige bg-white px-4 py-3 text-left"
-                >
+                <li key={service.id} className="rounded-xl bg-white p-5 text-left shadow-sm">
                   <div className="font-medium text-charcoal">{service.name}</div>
                   <div className="text-sm text-charcoal/70">
                     {service.duration_minutes} min · {formatCurrency(service.price)}
                   </div>
+                  {service.description && (
+                    <p className="mt-2 text-sm text-charcoal/70">{service.description}</p>
+                  )}
                 </li>
               ))}
             </ul>
             <Link
               href="/appointments"
-              className="mt-8 inline-block rounded bg-charcoal px-6 py-3 text-white hover:bg-charcoal/90"
+              className={`mt-8 inline-block rounded bg-charcoal px-6 py-3 text-white hover:bg-charcoal/90 ${FOCUS_RING}`}
             >
-              Book an Appointment
+              View Makeup Services
             </Link>
           </div>
         </section>
@@ -126,27 +170,29 @@ export default async function HomePage() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-2xl text-charcoal md:text-3xl">Handmade, With Intention</h2>
           <p className="mt-4 text-charcoal/80">
-            Every piece at Craft &amp; Contour starts as an idea and ends in someone&apos;s hands — crocheted,
-            shaped, arranged, or poured, one at a time. We keep our collections small so every detail stays
-            personal, from the materials we choose to the finishing touch we add just for you.
+            Every piece at Craft &amp; Contour starts as an idea and ends in someone&apos;s hands —
+            crocheted, shaped, arranged, or poured, one at a time. We keep our collections small so every
+            detail stays personal, from the materials we choose to the finishing touch we add just for
+            you. It&apos;s the same care we bring to every makeup appointment — thoughtful, unhurried, and
+            made around you.
           </p>
         </div>
       </section>
 
-      {/* Enquiry / contact CTA */}
+      {/* Custom enquiry CTA */}
       <section className="px-6 py-16 text-center">
         <div className="mx-auto max-w-xl">
-          <h2 className="font-display text-2xl text-charcoal md:text-3xl">Have Something Custom in Mind?</h2>
+          <h2 className="font-display text-2xl text-charcoal md:text-3xl">Have Something Special in Mind?</h2>
           <p className="mt-4 text-charcoal/70">
-            From personalised brooches to bespoke candle scents, we love bringing your ideas to life. Tell
-            us what you&apos;re picturing and we&apos;ll help you make it real.
+            We love bringing custom ideas to life — a personalised crochet piece, a one-of-a-kind brooch,
+            a bouquet made for a moment, a candle scented just for you, or makeup tailored to your day.
           </p>
-          <a
-            href={`mailto:${ENQUIRY_EMAIL}`}
-            className="mt-6 inline-block rounded border border-matte-gold px-6 py-3 text-matte-gold hover:bg-matte-gold hover:text-white"
+          <Link
+            href="/enquire"
+            className={`mt-6 inline-block rounded border border-matte-gold px-6 py-3 text-matte-gold hover:bg-matte-gold hover:text-white ${FOCUS_RING}`}
           >
-            Get in Touch
-          </a>
+            Enquire About a Custom Piece
+          </Link>
         </div>
       </section>
     </main>
