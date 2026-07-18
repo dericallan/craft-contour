@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { ApiError } from "@/lib/api-client";
+import { trackEvent } from "@/lib/analytics";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { clearCartSessionId } from "@/lib/cart-session";
 
@@ -51,6 +52,12 @@ export default function CheckoutPage() {
     }
   }, [isLoading, user, router]);
 
+  useEffect(() => {
+    if (user) {
+      trackEvent("checkout_start");
+    }
+  }, [user]);
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     setError(null);
@@ -73,6 +80,7 @@ export default function CheckoutPage() {
         }),
       });
       clearCartSessionId();
+      trackEvent("purchase", { order_id: order.id, total: order.total });
 
       // No gateway configured yet (dev default, no Razorpay keys) -- skip the
       // payment widget and go straight to the order, same graceful-degradation

@@ -1,4 +1,5 @@
 from models.address import Address
+from models.analytics_event import AnalyticsEvent
 from models.appointment import Appointment
 from models.cart import Cart
 from models.cart_item import CartItem
@@ -20,6 +21,7 @@ from models.wishlist_item import WishlistItem
 
 __all__ = [
     "Address",
+    "AnalyticsEvent",
     "Appointment",
     "Cart",
     "CartItem",

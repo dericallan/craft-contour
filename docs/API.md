@@ -125,17 +125,16 @@ Referenced by [SRS §4.2](SRS.md#42-api-interfaces) and [§10.1](SRS.md#101-appe
 | GET | `/notifications` | Customer/Admin | In-app notification list |
 | PATCH | `/notifications/{id}/read` | Customer/Admin | Mark read |
 
-## /admin (customers, inventory, reports)
+## /admin (dashboard, inventory, reports)
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/admin/customers` | Admin | List/search customers (FR-CUST-002) |
-| GET | `/admin/customers/{id}` | Admin | Profile + order/appointment history |
-| POST | `/admin/customers/{id}/notes` | Admin | Add internal note |
-| PATCH | `/admin/inventory/{product_id}` | Admin | Manual stock adjustment + reason (FR-INV-002, logged per FR-INV-004) |
+| GET | `/admin/dashboard` | Admin | Today's orders, revenue, pending appointments, low stock count (FR-ADM-001) |
 | GET | `/admin/inventory/low-stock` | Admin | Products below threshold (FR-INV-003) |
-| GET | `/admin/reports/sales?from=&to=` | Admin | Sales report |
-| GET | `/admin/reports/appointments?from=&to=` | Admin | Appointment volume report |
-| GET | `/admin/reports/export?type=` | Admin | CSV export (FR-ANL-002) |
+| GET | `/admin/reports/sales?from=&to=` | Admin | Sales report: order count, revenue, top products by revenue (FR-ADM-006) |
+| GET | `/admin/reports/appointments?from=&to=` | Admin | Appointment volume by status and service (FR-ADM-006) |
+| GET | `/admin/reports/export?type=&from=&to=` | Admin | CSV export, `type` is `sales` or `appointments` (FR-ANL-002) |
+
+Not yet implemented: `GET /admin/customers`, `GET /admin/customers/{id}`, `POST /admin/customers/{id}/notes` (FR-CUST-*) and `PATCH /admin/inventory/{product_id}` manual stock adjustment (FR-INV-002/004) — no Roadmap phase currently covers admin customer management or manual inventory adjustment.
 
 ## /analytics
 | Method | Path | Auth | Description |

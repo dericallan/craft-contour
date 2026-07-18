@@ -16,6 +16,7 @@ const REFRESH_TOKEN_KEY = "cc_admin_refresh_token";
 interface AuthContextValue {
   user: User | null;
   isLoading: boolean;
+  accessToken: string | null;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   authFetch: <T>(path: string, init?: RequestInit) => Promise<T>;
@@ -140,8 +141,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ user, isLoading, login, logout, authFetch }),
-    [user, isLoading, login, logout, authFetch],
+    () => ({ user, isLoading, accessToken, login, logout, authFetch }),
+    [user, isLoading, accessToken, login, logout, authFetch],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

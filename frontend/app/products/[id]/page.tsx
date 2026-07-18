@@ -5,6 +5,7 @@ import { formatCurrency } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
 import { AddToCartButton } from "./AddToCartButton";
+import { ProductViewTracker } from "./ProductViewTracker";
 import { ReviewsSection } from "./ReviewsSection";
 import { WishlistToggle } from "./WishlistToggle";
 
@@ -28,6 +29,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-10">
+      <ProductViewTracker productId={product.id} />
       <div className="grid gap-8 md:grid-cols-2">
         <div>
           {product.images.length > 0 ? (
