@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AiImageGenerator } from "./AiImageGenerator";
 import { apiFetch } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/format";
 import type { PaginatedProducts, Service } from "@/lib/types";
@@ -133,6 +134,9 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* AI image generator */}
+      <AiImageGenerator />
 
       {/* Makeup services teaser */}
       {services.length > 0 && (
