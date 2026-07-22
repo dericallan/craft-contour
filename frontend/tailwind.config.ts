@@ -16,6 +16,15 @@ const config: Config = {
         display: ["var(--font-playfair)", "serif"],
         body: ["var(--font-poppins)", "sans-serif"],
       },
+      keyframes: {
+        "soft-pulse": {
+          "0%, 100%": { opacity: "1", transform: "translateY(0)" },
+          "50%": { opacity: "0.5", transform: "translateY(4px)" },
+        },
+      },
+      animation: {
+        "soft-pulse": "soft-pulse 2s ease-in-out infinite",
+      },
     },
   },
   plugins: [],
