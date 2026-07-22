@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AiImageGenerator } from "./AiImageGenerator";
@@ -6,6 +7,17 @@ import { Reveal } from "./Reveal";
 import { apiFetch } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/format";
 import type { Category, PaginatedProducts, Product, Service } from "@/lib/types";
+
+export const metadata: Metadata = {
+  title: "Craft & Contour | Handmade Crochet, Candles, Bouquets & Makeup Artistry",
+  description:
+    "Handcrafted crochet accessories, custom brooches, artificial flower bouquets, and scented candles — plus personalised makeup artistry. Shop the collection or book a service, all made personal.",
+  openGraph: {
+    title: "Craft & Contour",
+    description: "Handcrafted creations and makeup artistry, made personal.",
+    type: "website",
+  },
+};
 
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matte-gold";
