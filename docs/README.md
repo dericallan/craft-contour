@@ -272,6 +272,7 @@ Planned modules include:
 * AI Product Recommendations
 * AI Search
 * AI Image Search
+* AI Image Generator
 * AI Makeup Consultation
 * AI Customer Support
 * AI Analytics
