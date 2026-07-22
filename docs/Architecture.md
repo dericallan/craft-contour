@@ -23,3 +23,8 @@ Scope: [SRS §10.4](SRS.md#104-future-considerations) lists an AI chatbot, recom
 | Review summarization / sentiment | `GET /products/{id}/reviews` (Phase 10) | Already public, no backend change needed to start. |
 
 **Explicit non-goals for this phase**: no AI/ML provider or vector database chosen, no chatbot/recommendation/image-search/voice endpoint exists, no schema beyond what [Database.md](Database.md) already specifies. These remain open decisions for whichever future phase implements one of the SRS §10.4 features.
+
+**Carve-out — Phase 14, AI Image Generation** ([SRS §3.13](SRS.md#313-ai-image-generation)): this is the one AI feature actually scheduled for implementation, and it does add a real provider dependency. It is scoped narrowly and does not relax the principle above for anything else:
+- Touches only the prompt-to-image feature (FR-AI-001–005) — no chatbot, recommendation, image-search, or voice-assistant code is added under this phase.
+- The provider is a consumer-facing generation call only; it never receives customer PII, order data, or catalog data (FR-AI-005).
+- Provider/SDK selection is an open decision ([SRS §10.4](SRS.md#104-future-considerations)) before Phase 14 starts.

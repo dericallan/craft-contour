@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.0.0 |
+| **Version** | 1.1.0 |
 | **Status** | Draft — foundation phase |
 | **Owner** | Eric Allan |
 | **Applies to** | Website, Android App, iOS App, Admin Dashboard, Backend API |
@@ -39,6 +39,9 @@ In scope for v1 (Phases 1–8, see [§8 Roadmap](Roadmap.md)):
 - Admin dashboard (React) for catalog, order, customer, and appointment management
 - FastAPI backend serving all clients via a single REST API
 - Payment processing, appointment booking, reviews, coupons, notifications
+
+Also in scope, added post-launch (Phase 14, see [Roadmap](Roadmap.md)):
+- AI image generation — customer-facing prompt-to-image tool on the homepage (§3.13)
 
 Out of scope for v1 (tracked as Future Features, see [§10.4](#104-future-considerations)):
 AI chatbot, recommendation engine, image search, voice assistant, WhatsApp automation beyond basic notifications, workshops module, loyalty program, international shipping/multi-currency.
@@ -247,6 +250,15 @@ Each module lists requirements as `FR-<MODULE>-<seq>` with priority: **P0** (mus
 | FR-ANL-001 | Track core ecommerce events (product view, add-to-cart, checkout start, purchase) for internal reporting | P1 |
 | FR-ANL-002 | Sales and appointment reports exportable as CSV | P2 |
 
+### 3.13 AI Image Generation
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-AI-001 | Customer can submit a text prompt on the homepage to generate an AI image related to Craft & Contour's handmade goods | P1 |
+| FR-AI-002 | Prompt submissions are rate-limited per user/IP to bound generation cost and abuse | P0 |
+| FR-AI-003 | Prompts and generated images are moderated (rejecting disallowed content) before a result is shown or stored | P0 |
+| FR-AI-004 | Generated images are written to cloud object storage, never the repo or app server, matching [§7.3](#73-technology-stack)'s existing storage rule | P1 |
+| FR-AI-005 | Generation does not use or expose customer PII, order data, or catalog data as prompt context | P0 |
+
 ---
 
 ## 4. External Interface Requirements
@@ -271,6 +283,7 @@ All clients consume one versioned REST API (`/api/v1/...`). Full contract in [AP
 | WhatsApp Business API | Order/appointment notifications | Phase 9+, not v1 blocking |
 | Cloud Object Storage | Product images, media | e.g. S3-compatible bucket |
 | OAuth Providers | Google/Apple login | FR-AUTH-004/005 |
+| AI Image Generation Provider | Powers FR-AI-001 | Provider TBD — see [Open Issues](#104-future-considerations) |
 
 ### 4.5 Communication Interfaces
 - HTTPS/TLS for all client-server traffic — no plaintext HTTP in any environment beyond local dev.
@@ -449,8 +462,10 @@ Tracked as post-v1, not blocking Phase 1–8 delivery:
 - International shipping / multi-currency
 - WhatsApp automation beyond basic notifications
 - Payment gateway and email provider selection — **open decision, needed before Phase 5**
+- AI image-generation provider selection — **open decision, needed before Phase 14** (§3.13); scoped strictly to FR-AI-001–005, does not pull chatbot/recommendation/image-search/voice-assistant into scope
 
 ### 10.5 Change Log
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-07-08 | Initial complete SRS, supersedes starter doc zip |
+| 1.1.0 | 2026-07-22 | Add §3.13 AI Image Generation (FR-AI-001–005) and Roadmap Phase 14; carved out of the Phase 13 hooks-only AI scope |
