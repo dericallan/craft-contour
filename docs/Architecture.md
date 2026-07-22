@@ -27,4 +27,6 @@ Scope: [SRS §10.4](SRS.md#104-future-considerations) lists an AI chatbot, recom
 **Carve-out — Phase 14, AI Image Generation** ([SRS §3.13](SRS.md#313-ai-image-generation)): this is the one AI feature actually scheduled for implementation, and it does add a real provider dependency. It is scoped narrowly and does not relax the principle above for anything else:
 - Touches only the prompt-to-image feature (FR-AI-001–005) — no chatbot, recommendation, image-search, or voice-assistant code is added under this phase.
 - The provider is a consumer-facing generation call only; it never receives customer PII, order data, or catalog data (FR-AI-005).
-- Provider/SDK selection is an open decision ([SRS §10.4](SRS.md#104-future-considerations)) before Phase 14 starts.
+- Provider: Vercel AI Gateway, authenticated via Vercel OIDC (`VERCEL_OIDC_TOKEN`) — no provider API key stored in code or `.env`. Model slug is a config value confirmed against `gateway.getAvailableModels()`/Vercel docs at implementation time, not hardcoded from this document, since Gateway slugs change over time.
+- Rate limiting and budget alerts are configured in the Vercel dashboard (AI Gateway → Rate Limits / Usage & Budgets), keyed to FR-AI-006's per-user/session identifier — no bespoke rate-limiting service is built for this.
+- Generation requests are recorded through the existing `analytics_events` mechanism (same table Phase 11 already added), not a new audit log.

@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.1.0 |
+| **Version** | 1.2.0 |
 | **Status** | Draft — foundation phase |
 | **Owner** | Eric Allan |
 | **Applies to** | Website, Android App, iOS App, Admin Dashboard, Backend API |
@@ -258,6 +258,13 @@ Each module lists requirements as `FR-<MODULE>-<seq>` with priority: **P0** (mus
 | FR-AI-003 | Prompts and generated images are moderated (rejecting disallowed content) before a result is shown or stored | P0 |
 | FR-AI-004 | Generated images are written to cloud object storage, never the repo or app server, matching [§7.3](#73-technology-stack)'s existing storage rule | P1 |
 | FR-AI-005 | Generation does not use or expose customer PII, order data, or catalog data as prompt context | P0 |
+| FR-AI-006 | Guests (no account) can generate images; rate limiting is keyed to an anonymous session ID cookie when unauthenticated, or the customer's user ID when logged in | P1 |
+
+**Provider**: [Vercel AI Gateway](https://vercel.com/docs/ai-gateway), authenticated via Vercel OIDC (no provider API key stored in code/env — matches [AI Handbook §11](AI_DEVELOPMENT_HANDBOOK.md#11-environment--secrets)). Model slug is a build-time config value, not hardcoded across call sites, since Gateway model slugs change over time — confirm the current slug against `gateway.getAvailableModels()`/Vercel docs at implementation time rather than trusting this document. As of this decision: primary `google/imagen-4.0-generate-001` (dedicated image model), fallback `google/gemini-3.1-flash-image-preview` via `providerOptions.gateway.models`.
+
+**Cost & abuse controls** (FR-AI-002): Gateway per-user rate limits configured in the Vercel dashboard (requests/day and concurrent-request caps, keyed to FR-AI-006's user identifier) as the primary control; a monthly budget alert is also configured in the dashboard as a backstop. App-level checks (prompt length cap, basic disallowed-term filter) run before the Gateway call as cheap defense in depth — not a replacement for provider-side safety filtering, which handles FR-AI-003.
+
+**Audit** (reuses the existing analytics pattern, no new logging system): each generation request is recorded via the same `analytics_events` mechanism as [FR-ANL-001](#312-analytics--reporting) (event type, user/session ID, timestamp — never the prompt text or image itself, per FR-AI-005's no-PII rule and to avoid storing user-authored content unnecessarily).
 
 ---
 
@@ -283,7 +290,7 @@ All clients consume one versioned REST API (`/api/v1/...`). Full contract in [AP
 | WhatsApp Business API | Order/appointment notifications | Phase 9+, not v1 blocking |
 | Cloud Object Storage | Product images, media | e.g. S3-compatible bucket |
 | OAuth Providers | Google/Apple login | FR-AUTH-004/005 |
-| AI Image Generation Provider | Powers FR-AI-001 | Provider TBD — see [Open Issues](#104-future-considerations) |
+| AI Image Generation Provider | Powers FR-AI-001 | Vercel AI Gateway (OIDC auth), model TBD-at-implementation — see [§3.13](#313-ai-image-generation) |
 
 ### 4.5 Communication Interfaces
 - HTTPS/TLS for all client-server traffic — no plaintext HTTP in any environment beyond local dev.
@@ -462,10 +469,11 @@ Tracked as post-v1, not blocking Phase 1–8 delivery:
 - International shipping / multi-currency
 - WhatsApp automation beyond basic notifications
 - Payment gateway and email provider selection — **open decision, needed before Phase 5**
-- AI image-generation provider selection — **open decision, needed before Phase 14** (§3.13); scoped strictly to FR-AI-001–005, does not pull chatbot/recommendation/image-search/voice-assistant into scope
+- AI image-generation provider: **decided** — Vercel AI Gateway ([§3.13](#313-ai-image-generation)); specific model slug is confirmed at implementation time, not fixed here. Scoped strictly to FR-AI-001–006, does not pull chatbot/recommendation/image-search/voice-assistant into scope
 
 ### 10.5 Change Log
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-07-08 | Initial complete SRS, supersedes starter doc zip |
 | 1.1.0 | 2026-07-22 | Add §3.13 AI Image Generation (FR-AI-001–005) and Roadmap Phase 14; carved out of the Phase 13 hooks-only AI scope |
+| 1.2.0 | 2026-07-22 | Decide Phase 14 provider: Vercel AI Gateway (OIDC auth); add FR-AI-006 (guest rate-limit identity), cost/abuse controls, and audit approach |
