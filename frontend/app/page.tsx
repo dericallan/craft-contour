@@ -1,13 +1,21 @@
 import Link from "next/link";
 
 import { AiImageGenerator } from "./AiImageGenerator";
+import { ProductCard } from "./ProductCard";
 import { Reveal } from "./Reveal";
 import { apiFetch } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/format";
-import type { PaginatedProducts, Service } from "@/lib/types";
+import type { Category, PaginatedProducts, Product, Service } from "@/lib/types";
 
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matte-gold";
+
+const CURATED_COLLECTIONS = [
+  "Crochet",
+  "Scented Candles",
+  "Artificial Flower Bouquets",
+  "Custom Brooches & Accessories",
+];
 
 async function getFeaturedProducts() {
   try {
@@ -26,8 +34,33 @@ async function getFeaturedServices() {
   }
 }
 
+async function getCuratedCollectionProducts(): Promise<Product[]> {
+  try {
+    const categories = await apiFetch<Category[]>("/categories");
+    const matched = CURATED_COLLECTIONS.map((name) =>
+      categories.find((category) => category.name === name)
+    ).filter((category): category is Category => Boolean(category));
+
+    const results = await Promise.all(
+      matched.map((category) =>
+        apiFetch<PaginatedProducts>(
+          `/products?category=${category.id}&page_size=1&in_stock=true&sort=newest`
+        ).catch(() => null)
+      )
+    );
+
+    return results.flatMap((result) => result?.items ?? []);
+  } catch {
+    return [];
+  }
+}
+
 export default async function HomePage() {
-  const [products, services] = await Promise.all([getFeaturedProducts(), getFeaturedServices()]);
+  const [products, services, curatedProducts] = await Promise.all([
+    getFeaturedProducts(),
+    getFeaturedServices(),
+    getCuratedCollectionProducts(),
+  ]);
 
   return (
     <main>
@@ -121,6 +154,22 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
+      {/* Shop by collection */}
+      {curatedProducts.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 py-16">
+          <Reveal>
+            <h2 className="mb-8 text-center font-display text-2xl text-charcoal md:text-3xl">
+              Shop by Collection
+            </h2>
+            <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+              {curatedProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </Reveal>
+        </section>
+      )}
+
       {/* Featured products */}
       {products.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 py-16">
@@ -133,26 +182,7 @@ export default async function HomePage() {
             </div>
             <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
               {products.map((product) => (
-                <Link
-                  key={product.id}
-                  href={`/products/${product.id}`}
-                  className={`rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md ${FOCUS_RING}`}
-                >
-                  {product.images[0] ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- arbitrary external URLs, no image CDN configured yet
-                    <img
-                      src={product.images[0].url}
-                      alt={product.name}
-                      className="mb-3 h-32 w-full rounded-lg object-cover"
-                    />
-                  ) : (
-                    <div className="mb-3 flex h-32 w-full items-center justify-center rounded-lg bg-warm-beige text-sm text-charcoal/50">
-                      No image yet
-                    </div>
-                  )}
-                  <h3 className="font-display text-base text-charcoal">{product.name}</h3>
-                  <p className="text-sm text-charcoal/80">{formatCurrency(product.price)}</p>
-                </Link>
+                <ProductCard key={product.id} product={product} />
               ))}
             </div>
           </Reveal>
