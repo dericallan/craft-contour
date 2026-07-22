@@ -3,6 +3,7 @@ import { Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 
 import { AuthProvider } from "@/lib/auth/AuthContext";
+import { Footer } from "./Footer";
 import { HeaderNav } from "./HeaderNav";
 
 const playfair = Playfair_Display({
@@ -28,10 +29,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${playfair.variable} ${poppins.variable}`}>
-      <body className="bg-ivory font-body text-charcoal">
+      <body className="flex min-h-screen flex-col bg-ivory font-body text-charcoal">
         <AuthProvider>
           <HeaderNav />
-          {children}
+          <div className="flex-1">{children}</div>
+          <Footer />
         </AuthProvider>
       </body>
     </html>
