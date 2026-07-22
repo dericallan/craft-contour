@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { formatCurrency } from "@/lib/format";
 import type { Product } from "@/lib/types";
+
+import { ProductImage } from "./ProductImage";
 
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matte-gold";
@@ -21,18 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
     >
       <div className="relative mb-3 h-32 w-full overflow-hidden rounded-lg bg-warm-beige">
         {image ? (
-          image.url.startsWith("/") ? (
-            <Image
-              src={image.url}
-              alt={product.name}
-              fill
-              sizes="(min-width: 768px) 200px, 50vw"
-              className="object-cover"
-            />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- arbitrary external URLs, no image CDN configured yet
-            <img src={image.url} alt={product.name} className="h-full w-full object-cover" />
-          )
+          <ProductImage url={image.url} alt={product.name} sizes="(min-width: 768px) 200px, 50vw" />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-sm text-charcoal/50">
             No image yet

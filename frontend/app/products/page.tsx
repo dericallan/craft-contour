@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ProductImage } from "../ProductImage";
 import { apiFetch } from "@/lib/api-client";
 import { formatCurrency } from "@/lib/format";
 import type { Category, PaginatedProducts } from "@/lib/types";
@@ -108,12 +109,13 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               className="rounded border border-warm-beige p-4 hover:border-matte-gold"
             >
               {product.images[0] && (
-                // eslint-disable-next-line @next/next/no-img-element -- arbitrary external URLs, no image CDN configured yet
-                <img
-                  src={product.images[0].url}
-                  alt={product.name}
-                  className="mb-3 h-40 w-full rounded object-cover"
-                />
+                <div className="relative mb-3 h-40 w-full overflow-hidden rounded bg-warm-beige">
+                  <ProductImage
+                    url={product.images[0].url}
+                    alt={product.name}
+                    sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  />
+                </div>
               )}
               <h2 className="font-display text-lg text-charcoal">{product.name}</h2>
               <p className="text-charcoal/80">{formatCurrency(product.price)}</p>
