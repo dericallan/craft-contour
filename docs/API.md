@@ -144,6 +144,13 @@ Not yet implemented: `GET /admin/customers`, `GET /admin/customers/{id}`, `POST 
 
 ---
 
+## /ai
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| POST | `/ai/images/generate` | Public/Customer | Generate an AI image from a text prompt (FR-AI-001–006); guests must pass `session_id` |
+
+---
+
 ## Error Codes (non-exhaustive, extend as implemented)
 | Code | HTTP | Meaning |
 |---|---|---|
@@ -158,6 +165,10 @@ Not yet implemented: `GET /admin/customers`, `GET /admin/customers/{id}`, `POST 
 | `COUPON_INVALID` | 409 | BR-004 |
 | `CANCELLATION_NOT_ALLOWED` | 409 | BR-005 — order already shipped |
 | `PAYMENT_FAILED` | 402/409 | Gateway declined |
+| `SESSION_REQUIRED` | 400 | Guest request missing `session_id` (cart or AI image generation) |
+| `PROMPT_REJECTED` | 422 | FR-AI-003 — prompt failed the app-level content filter |
+| `GENERATION_UNAVAILABLE` | 503 | AI Gateway not configured in this environment |
+| `GENERATION_FAILED` | 502 | AI Gateway request failed |
 
 ## Open Items
 - Payment gateway provider undecided — webhook payload/signature scheme to be documented here once selected (see [SRS §10.4](SRS.md#104-future-considerations)).

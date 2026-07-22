@@ -23,3 +23,11 @@ Scope: [SRS §10.4](SRS.md#104-future-considerations) lists an AI chatbot, recom
 | Review summarization / sentiment | `GET /products/{id}/reviews` (Phase 10) | Already public, no backend change needed to start. |
 
 **Explicit non-goals for this phase**: no AI/ML provider or vector database chosen, no chatbot/recommendation/image-search/voice endpoint exists, no schema beyond what [Database.md](Database.md) already specifies. These remain open decisions for whichever future phase implements one of the SRS §10.4 features.
+
+**Carve-out — Phase 14, AI Image Generation** ([SRS §3.13](SRS.md#313-ai-image-generation)): this is the one AI feature actually scheduled for implementation, and it does add a real provider dependency. It is scoped narrowly and does not relax the principle above for anything else:
+- Touches only the prompt-to-image feature (FR-AI-001–005) — no chatbot, recommendation, image-search, or voice-assistant code is added under this phase.
+- The provider is a consumer-facing generation call only; it never receives customer PII, order data, or catalog data (FR-AI-005).
+- Provider: Vercel AI Gateway, called via its OpenAI-compatible REST endpoint (`POST https://ai-gateway.vercel.sh/v1/images/generations`) since the backend is Python, not Node — no Vercel AI SDK available. Auth is a static `AI_GATEWAY_API_KEY` env var (Vercel OIDC only auto-refreshes for code running on Vercel itself, which this backend is not). New backend module: `ai_images/` (`ai_gateway_client.py`, `storage.py`, `ai_image_service.py`, `ai_image_router.py`), following the same shape as `orders/razorpay_client.py`.
+- Generated images are uploaded to a Railway S3-compatible bucket (`ai_images/storage.py`, `boto3`) and served back as a 24h presigned URL — not a permanently public URL, since content is user-prompted and unmoderated beyond FR-AI-003's basic checks.
+- Rate limiting and budget alerts are configured in the Vercel dashboard (AI Gateway → Rate Limits / Usage & Budgets), keyed to FR-AI-006's per-user/session identifier — no bespoke rate-limiting service is built for this.
+- Generation requests are recorded through the existing `analytics_events` mechanism (same table Phase 11 already added), not a new audit log.
