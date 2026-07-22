@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 
+from ai_images.ai_image_router import router as ai_image_router
 from analytics.analytics_router import router as analytics_router
 from appointments.appointment_router import router as appointment_router
 from appointments.service_router import router as service_router
@@ -29,6 +30,7 @@ api_router.include_router(appointment_router)
 api_router.include_router(review_router)
 api_router.include_router(analytics_router)
 api_router.include_router(report_router)
+api_router.include_router(ai_image_router)
 
 
 @api_router.get("/health")
