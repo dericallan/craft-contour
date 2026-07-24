@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { useAuth } from "@/lib/auth/AuthContext";
+import { useCartCount } from "@/lib/cart/CartCountContext";
 
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matte-gold";
@@ -16,6 +17,7 @@ interface NavLinksProps {
 
 function NavLinks({ linkClassName, onNavigate }: NavLinksProps) {
   const { user, isLoading, logout } = useAuth();
+  const { cartCount } = useCartCount();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -64,6 +66,11 @@ function NavLinks({ linkClassName, onNavigate }: NavLinksProps) {
             className={linkClassName(isActive("/cart"))}
           >
             Cart
+            {cartCount > 0 && (
+              <span className="ml-1.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-matte-gold px-1 text-xs font-medium text-white">
+                {cartCount}
+              </span>
+            )}
           </Link>
           <Link
             href="/orders"
@@ -87,6 +94,11 @@ function NavLinks({ linkClassName, onNavigate }: NavLinksProps) {
               className={linkClassName(isActive("/cart"))}
             >
               Cart
+              {cartCount > 0 && (
+                <span className="ml-1.5 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-matte-gold px-1 text-xs font-medium text-white">
+                  {cartCount}
+                </span>
+              )}
             </Link>
             <Link
               href="/login"

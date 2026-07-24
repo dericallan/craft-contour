@@ -5,12 +5,14 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { ApiError, apiFetch } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { useCartCount } from "@/lib/cart/CartCountContext";
 import { getCartSessionId } from "@/lib/cart-session";
 import { formatCurrency } from "@/lib/format";
 import type { Cart } from "@/lib/types";
 
 export default function CartPage() {
   const { user, isLoading: authLoading, authFetch } = useAuth();
+  const { refreshCartCount } = useCartCount();
   const [cart, setCart] = useState<Cart | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -52,6 +54,7 @@ export default function CartPage() {
           body: JSON.stringify({ quantity }),
         }),
       );
+      await refreshCartCount();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Failed to update item.");
     }
@@ -60,6 +63,7 @@ export default function CartPage() {
   async function removeItem(itemId: string) {
     try {
       setCart(await cartRequest<Cart>(`/cart/items/${itemId}`, { method: "DELETE" }));
+      await refreshCartCount();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Failed to remove item.");
     }

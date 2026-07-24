@@ -92,7 +92,22 @@ export default function AppointmentsPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10">
-      <h1 className="mb-6 font-display text-3xl text-charcoal">Book a Makeup Service</h1>
+      <h1 className="mb-3 font-display text-3xl text-charcoal">Book a Makeup Service</h1>
+      <p className="mb-6 text-sm text-charcoal/70">
+        Prefer to reach us directly?{" "}
+        <a
+          href="https://www.instagram.com/craft_contour"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-matte-gold hover:underline"
+        >
+          @craft_contour
+        </a>{" "}
+        or{" "}
+        <a href="tel:+918431513874" className="text-matte-gold hover:underline">
+          +91 8431513874
+        </a>
+      </p>
 
       {error && (
         <p role="alert" className="mb-4 rounded bg-dusty-rose/20 px-3 py-2 text-sm text-charcoal">
@@ -131,7 +146,21 @@ export default function AppointmentsPage() {
 
           {selectedService.duration_minutes == null ? (
             <p className="text-charcoal/70">
-              This service isn&apos;t available for online booking yet. Please contact us directly to book.
+              This service isn&apos;t available for online booking yet. Please contact us directly to book
+              — DM{" "}
+              <a
+                href="https://www.instagram.com/craft_contour"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-matte-gold hover:underline"
+              >
+                @craft_contour
+              </a>{" "}
+              or call{" "}
+              <a href="tel:+918431513874" className="text-matte-gold hover:underline">
+                +91 8431513874
+              </a>
+              .
             </p>
           ) : (
             <>
