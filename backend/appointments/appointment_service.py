@@ -21,6 +21,8 @@ def _eager_load(stmt):
 
 async def list_available_slots(db: AsyncSession, service_id: uuid.UUID, day: date_type) -> list[datetime]:
     service = await get_service(db, service_id)
+    if service.duration_minutes is None:
+        return []
     duration = timedelta(minutes=service.duration_minutes)
 
     day_start = datetime.combine(day, BUSINESS_HOURS_START, tzinfo=timezone.utc)
@@ -50,6 +52,12 @@ async def book_appointment(
     service = await get_service(db, service_id)
     if not service.is_active:
         raise AppError("SERVICE_INACTIVE", "This service is not currently bookable.", 409)
+    if service.duration_minutes is None:
+        raise AppError(
+            "SERVICE_DURATION_NOT_SET",
+            "This service isn't available for online booking yet. Please contact us directly.",
+            409,
+        )
 
     slot_end = slot_start + timedelta(minutes=service.duration_minutes)
 

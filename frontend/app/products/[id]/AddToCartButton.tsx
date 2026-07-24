@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api-client";
 import { trackEvent } from "@/lib/analytics";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { useCartCount } from "@/lib/cart/CartCountContext";
 import { getCartSessionId } from "@/lib/cart-session";
 
 interface AddToCartButtonProps {
@@ -14,6 +15,7 @@ interface AddToCartButtonProps {
 
 export function AddToCartButton({ productId, disabled }: AddToCartButtonProps) {
   const { user, authFetch } = useAuth();
+  const { refreshCartCount } = useCartCount();
   const [status, setStatus] = useState<"idle" | "adding" | "added" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
 
@@ -35,6 +37,7 @@ export function AddToCartButton({ productId, disabled }: AddToCartButtonProps) {
       }
       setStatus("added");
       trackEvent("add_to_cart", { product_id: productId });
+      await refreshCartCount();
     } catch (err) {
       setStatus("error");
       setMessage(err instanceof ApiError ? err.message : "Failed to add to cart.");

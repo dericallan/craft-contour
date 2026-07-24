@@ -73,7 +73,7 @@ export function AppointmentsPage() {
     setServiceForm({
       name: service.name,
       description: service.description ?? "",
-      durationMinutes: String(service.duration_minutes),
+      durationMinutes: service.duration_minutes == null ? "" : String(service.duration_minutes),
       price: String(service.price),
       isActive: service.is_active,
     });
@@ -86,7 +86,7 @@ export function AppointmentsPage() {
     const payload = {
       name: serviceForm.name,
       description: serviceForm.description || null,
-      duration_minutes: Number(serviceForm.durationMinutes),
+      duration_minutes: serviceForm.durationMinutes ? Number(serviceForm.durationMinutes) : null,
       price: Number(serviceForm.price),
       is_active: serviceForm.isActive,
     };
@@ -143,9 +143,8 @@ export function AppointmentsPage() {
             />
           </label>
           <label className="text-sm text-charcoal">
-            Duration (min)
+            Duration (min, optional)
             <input
-              required
               type="number"
               min="1"
               value={serviceForm.durationMinutes}
@@ -203,7 +202,7 @@ export function AppointmentsPage() {
               {services.map((service) => (
                 <tr key={service.id} className="border-b border-warm-beige/50">
                   <td className="py-2">{service.name}</td>
-                  <td className="py-2">{service.duration_minutes} min</td>
+                  <td className="py-2">{service.duration_minutes == null ? "—" : `${service.duration_minutes} min`}</td>
                   <td className="py-2">{formatCurrency(service.price)}</td>
                   <td className="py-2">{service.is_active ? "Yes" : "No"}</td>
                   <td className="py-2 text-right">

@@ -35,14 +35,15 @@ export default function AppointmentsPage() {
   }, []);
 
   useEffect(() => {
-    if (!selectedServiceId) {
+    const service = services.find((s) => s.id === selectedServiceId) ?? null;
+    if (!selectedServiceId || !service || service.duration_minutes == null) {
       setSlots(null);
       return;
     }
     apiFetch<AvailableSlots>(`/services/${selectedServiceId}/slots?date=${selectedDate}`)
       .then(setSlots)
       .catch((err) => setError(err instanceof ApiError ? err.message : "Failed to load available slots."));
-  }, [selectedServiceId, selectedDate]);
+  }, [selectedServiceId, selectedDate, services]);
 
   async function loadMyAppointments() {
     try {
@@ -91,7 +92,22 @@ export default function AppointmentsPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10">
-      <h1 className="mb-6 font-display text-3xl text-charcoal">Book a Makeup Service</h1>
+      <h1 className="mb-3 font-display text-3xl text-charcoal">Book a Makeup Service</h1>
+      <p className="mb-6 text-sm text-charcoal/70">
+        Prefer to reach us directly?{" "}
+        <a
+          href="https://www.instagram.com/craft_contour"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-matte-gold hover:underline"
+        >
+          @craft_contour
+        </a>{" "}
+        or{" "}
+        <a href="tel:+918431513874" className="text-matte-gold hover:underline">
+          +91 8431513874
+        </a>
+      </p>
 
       {error && (
         <p role="alert" className="mb-4 rounded bg-dusty-rose/20 px-3 py-2 text-sm text-charcoal">
@@ -115,7 +131,8 @@ export default function AppointmentsPage() {
               >
                 <div className="font-medium text-charcoal">{service.name}</div>
                 <div className="text-sm text-charcoal/70">
-                  {service.duration_minutes} min · {formatCurrency(service.price)}
+                  {service.duration_minutes != null && `${service.duration_minutes} min · `}
+                  {formatCurrency(service.price)}
                 </div>
               </button>
             </li>
@@ -127,32 +144,54 @@ export default function AppointmentsPage() {
         <section className="mb-10">
           <h2 className="mb-3 font-display text-xl text-charcoal">Choose a time — {selectedService.name}</h2>
 
-          <label className="mb-4 block text-sm text-charcoal">
-            Date
-            <input
-              type="date"
-              value={selectedDate}
-              min={todayIso()}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              className="mt-1 block rounded border border-warm-beige px-3 py-2"
-            />
-          </label>
-
-          {!slots || slots.slots.length === 0 ? (
-            <p className="text-charcoal/70">No available slots on this date.</p>
+          {selectedService.duration_minutes == null ? (
+            <p className="text-charcoal/70">
+              This service isn&apos;t available for online booking yet. Please contact us directly to book
+              — DM{" "}
+              <a
+                href="https://www.instagram.com/craft_contour"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-matte-gold hover:underline"
+              >
+                @craft_contour
+              </a>{" "}
+              or call{" "}
+              <a href="tel:+918431513874" className="text-matte-gold hover:underline">
+                +91 8431513874
+              </a>
+              .
+            </p>
           ) : (
-            <ul className="flex flex-wrap gap-2">
-              {slots.slots.map((slot) => (
-                <li key={slot}>
-                  <button
-                    onClick={() => bookSlot(slot)}
-                    className="rounded border border-warm-beige px-3 py-2 text-sm hover:border-matte-gold"
-                  >
-                    {formatTime(slot)}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <>
+              <label className="mb-4 block text-sm text-charcoal">
+                Date
+                <input
+                  type="date"
+                  value={selectedDate}
+                  min={todayIso()}
+                  onChange={(e) => setSelectedDate(e.target.value)}
+                  className="mt-1 block rounded border border-warm-beige px-3 py-2"
+                />
+              </label>
+
+              {!slots || slots.slots.length === 0 ? (
+                <p className="text-charcoal/70">No available slots on this date.</p>
+              ) : (
+                <ul className="flex flex-wrap gap-2">
+                  {slots.slots.map((slot) => (
+                    <li key={slot}>
+                      <button
+                        onClick={() => bookSlot(slot)}
+                        className="rounded border border-warm-beige px-3 py-2 text-sm hover:border-matte-gold"
+                      >
+                        {formatTime(slot)}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </section>
       )}

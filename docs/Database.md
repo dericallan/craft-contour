@@ -154,7 +154,7 @@ Conventions: every table has `id UUID PK`, `created_at`, `updated_at` (timestamp
 | id | uuid PK | |
 | name | text NOT NULL | e.g. "Bridal Makeup" |
 | description | text | |
-| duration_minutes | integer NOT NULL | |
+| duration_minutes | integer, nullable | null when the business hasn't set a duration yet; such services have no bookable slots (see BR below) |
 | price | numeric(10,2) NOT NULL | |
 | is_active | boolean | default true |
 

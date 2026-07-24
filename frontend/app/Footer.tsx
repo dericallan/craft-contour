@@ -14,6 +14,19 @@ export function Footer() {
           <p className="mt-1 max-w-xs text-sm text-charcoal/70">
             Handcrafted creations and makeup artistry, made personal.
           </p>
+          <div className="mt-4 flex flex-col items-center gap-1 sm:items-start">
+            <a
+              href="https://www.instagram.com/craft_contour"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-sm text-charcoal hover:text-matte-gold ${FOCUS_RING}`}
+            >
+              @craft_contour
+            </a>
+            <a href="tel:+918431513874" className={`text-sm text-charcoal hover:text-matte-gold ${FOCUS_RING}`}>
+              +91 8431513874
+            </a>
+          </div>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 sm:justify-end">
           <Link href="/products" className={`text-sm text-charcoal hover:text-matte-gold ${FOCUS_RING}`}>

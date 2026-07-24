@@ -128,3 +128,54 @@ async def test_service_write_requires_admin(customer_headers) -> None:
         )
         assert response.status_code == 403
         assert response.json()["error"]["code"] == "FORBIDDEN"
+
+
+async def test_service_can_be_created_without_duration(admin_headers) -> None:
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        create_resp = await client.post(
+            "/api/v1/admin/services",
+            json={"name": "Bespoke Makeup", "price": "199.00"},
+            headers=admin_headers,
+        )
+        assert create_resp.status_code == 201
+        service = create_resp.json()
+        assert service["duration_minutes"] is None
+
+        list_resp = await client.get("/api/v1/services")
+        assert list_resp.status_code == 200
+        assert any(s["id"] == service["id"] for s in list_resp.json())
+
+
+async def test_service_without_duration_has_no_slots(admin_headers) -> None:
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        create_resp = await client.post(
+            "/api/v1/admin/services",
+            json={"name": "Bespoke Makeup", "price": "199.00"},
+            headers=admin_headers,
+        )
+        service_id = create_resp.json()["id"]
+
+        slots_resp = await client.get(f"/api/v1/services/{service_id}/slots?date={BOOKING_DATE}")
+        assert slots_resp.status_code == 200
+        assert slots_resp.json()["slots"] == []
+
+
+async def test_service_without_duration_rejects_booking(admin_headers, customer_headers) -> None:
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        create_resp = await client.post(
+            "/api/v1/admin/services",
+            json={"name": "Bespoke Makeup", "price": "199.00"},
+            headers=admin_headers,
+        )
+        service_id = create_resp.json()["id"]
+
+        book_resp = await client.post(
+            "/api/v1/appointments",
+            json={"service_id": service_id, "slot_start": f"{BOOKING_DATE}T09:00:00Z"},
+            headers=customer_headers,
+        )
+        assert book_resp.status_code == 409
+        assert book_resp.json()["error"]["code"] == "SERVICE_DURATION_NOT_SET"
