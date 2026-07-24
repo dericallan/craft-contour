@@ -217,7 +217,8 @@ export default async function HomePage() {
                 <li key={service.id} className="rounded-xl bg-white p-5 text-left shadow-sm">
                   <div className="font-medium text-charcoal">{service.name}</div>
                   <div className="text-sm text-charcoal/70">
-                    {service.duration_minutes} min · {formatCurrency(service.price)}
+                    {service.duration_minutes != null && `${service.duration_minutes} min · `}
+                    {formatCurrency(service.price)}
                   </div>
                   {service.description && (
                     <p className="mt-2 text-sm text-charcoal/70">{service.description}</p>

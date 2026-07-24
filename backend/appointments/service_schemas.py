@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict
 class ServiceCreate(BaseModel):
     name: str
     description: str | None = None
-    duration_minutes: int
+    duration_minutes: int | None = None
     price: float
     is_active: bool = True
 
@@ -26,12 +26,12 @@ class ServiceOut(BaseModel):
     id: uuid.UUID
     name: str
     description: str | None
-    duration_minutes: int
+    duration_minutes: int | None
     price: float
     is_active: bool
 
 
 class SlotsOut(BaseModel):
     date: date
-    duration_minutes: int
+    duration_minutes: int | None
     slots: list[datetime]

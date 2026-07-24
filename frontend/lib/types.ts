@@ -154,14 +154,14 @@ export interface Service {
   id: string;
   name: string;
   description: string | null;
-  duration_minutes: number;
+  duration_minutes: number | null;
   price: number;
   is_active: boolean;
 }
 
 export interface AvailableSlots {
   date: string;
-  duration_minutes: number;
+  duration_minutes: number | null;
   slots: string[];
 }
 
