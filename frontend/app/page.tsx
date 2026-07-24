@@ -195,6 +195,7 @@ export default async function HomePage() {
                     url="/branding/floral-brooch.webp"
                     alt="The Handmade Collection"
                     sizes="(min-width: 640px) 50vw, 100vw"
+                    objectPosition="50% 70%"
                   />
                 </div>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
